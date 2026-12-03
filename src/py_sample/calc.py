@@ -1,6 +1,3 @@
-from typing import Any
-
-
 def add(left: float, right: float) -> float:
     return left + right
 
@@ -17,5 +14,5 @@ def mean(values: list[float]) -> float:
     return sum(values) / len(values)
 
 
-def multiply(left: Any, right: Any) -> Any:
+def multiply(left: float, right: float) -> float:
     return left * right
