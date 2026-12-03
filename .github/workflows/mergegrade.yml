@@ -87,7 +87,7 @@ jobs:
             exit 0
           fi
           TOKEN=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
-            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://app.mergegrade.dev" | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).value')
-          curl -sS --max-time 30 -X POST "https://app.mergegrade.dev/api/measurements" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://app-staging.mergegrade.dev" | node -pe 'JSON.parse(require("fs").readFileSync(0, "utf8")).value')
+          curl -sS --max-time 30 -X POST "https://app-staging.mergegrade.dev/api/measurements" \
             -H "Authorization: Bearer $TOKEN" -H "content-type: application/json" \
             --data-binary @.mergegrade-result.json || echo "::warning::MergeGrade upload failed."
