@@ -1,3 +1,6 @@
+from typing import Any
+
+
 def add(left: float, right: float) -> float:
     return left + right
 
@@ -12,3 +15,7 @@ def mean(values: list[float]) -> float:
     if not values:
         raise ValueError("values must not be empty")
     return sum(values) / len(values)
+
+
+def multiply(left: Any, right: Any) -> Any:
+    return left * right
