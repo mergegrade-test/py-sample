@@ -1,0 +1,13 @@
+# MergeGrade settings for this repository. Changes are reviewed like any other code.
+version: 1
+
+gate:
+  # report-only: results never block merging. "required" makes the MergeGrade check
+  # required (paid plans).
+  mode: report-only
+  # Thresholds the gate will use: new logic files, and new type- or constant-only files.
+  new_logic_file: 85
+  new_declaration_file: 90
+
+# Paths MergeGrade does not score, as globs, for example "src/generated/**".
+ignore: []
